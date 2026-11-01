@@ -80,3 +80,25 @@
 
 - V_TAT and C_TAT are assumed to be in **seconds** (units are not stated in the data).
 - Booking_Value for non-successful bookings is treated as a **quoted fare**, not revenue.
+- Incomplete rides (3,926) are counted as revenue at full Booking_Value, because a payment method is recorded for all of them. If they were excluded, revenue would be ₹3.28 crore instead of ₹3.51 crore.
+
+## 7. Cleaned dataset
+
+File: `data/processed/ola_clean.csv` (created by `scripts/step3_clean_data.py`)
+
+| Change | Detail |
+|---|---|
+| Rows | 103,024 (no rows removed) |
+| Columns | 22 (20 original − 1 removed + 3 added) |
+| Removed | `Vehicle Images` (icon links, not needed for analysis) |
+| Filled with "Not Applicable" | Canceled_Rides_by_Customer, Canceled_Rides_by_Driver, Incomplete_Rides, Incomplete_Rides_Reason, Payment_Method |
+| Left empty on purpose | V_TAT, C_TAT, Driver_Ratings, Customer_Rating (filling with 0 would distort averages) |
+| Date | Converted to date only (the time is kept in the Time column) |
+
+**New columns**
+
+| Column | Description | Example |
+|---|---|---|
+| Hour | Hour of booking (0–23) | 14 |
+| Day_Name | Day of the week | Friday |
+| Revenue | Booking_Value for Success rides, 0 for all others | 158 |
