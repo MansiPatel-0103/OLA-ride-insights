@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "0e512e5afe1debf83e4a",
+  "position": {
+    "x": 10,
+    "y": 100,
+    "z": 2,
+    "height": 110,
+    "width": 307,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ola_clean"
+                    }
+                  },
+                  "Property": "Revenue (₹ Cr)"
+                }
+              },
+              "queryRef": "ola_clean.Revenue (₹ Cr)",
+              "nativeQueryRef": "Revenue (₹ Cr)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

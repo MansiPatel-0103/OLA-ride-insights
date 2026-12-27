@@ -1,0 +1,329 @@
+table ola_clean
+	lineageTag: ab60186b-e9be-4846-ba9a-d20482272de7
+
+	measure 'Total Bookings' = COUNTROWS(ola_clean)
+		formatString: #,##0
+		displayFolder: KPIs
+		lineageTag: 17cb819d-4425-4039-8886-24811bfb3ec7
+
+	measure 'Successful Rides' = CALCULATE(COUNTROWS(ola_clean), ola_clean[Booking_Status] = "Success")
+		formatString: #,##0
+		displayFolder: KPIs
+		lineageTag: ca2b82f5-8d27-4e2f-a174-6c47de8a8ffd
+
+	measure 'Success Rate' = DIVIDE([Successful Rides], [Total Bookings])
+		formatString: 0.0%
+		displayFolder: KPIs
+		lineageTag: 31934105-d96a-4c6f-a223-bfa50867869c
+
+	measure 'Failed Bookings' = [Total Bookings] - [Successful Rides]
+		formatString: #,##0
+		displayFolder: KPIs
+		lineageTag: d29509fa-996c-4a71-9efd-e054131021dd
+
+	measure 'Revenue (₹ Cr)' = DIVIDE(SUM(ola_clean[Revenue]), 10000000)
+		formatString: ₹0.00 Cr
+		displayFolder: Revenue
+		lineageTag: 41b65a37-b959-4207-ade4-ca05d03d2bb9
+
+	measure 'Revenue (₹ Lakh)' =
+			VAR Rev = SUM(ola_clean[Revenue])
+			RETURN IF(Rev <> 0, DIVIDE(Rev, 100000))
+		formatString: #,##0.0
+		displayFolder: Revenue
+		lineageTag: 818a2de6-aa02-403b-813a-182b7a4cd78f
+
+	measure 'Revenue (₹)' =
+			VAR Rev = SUM(ola_clean[Revenue])
+			RETURN IF(Rev <> 0, Rev)
+		formatString: ₹#,##0
+		displayFolder: Revenue
+		lineageTag: ef1d8e80-9eff-4efc-9351-ff8366c11313
+
+	measure 'Lost Revenue (₹ Cr)' = DIVIDE(CALCULATE(SUM(ola_clean[Booking_Value]), ola_clean[Booking_Status] <> "Success"), 10000000)
+		formatString: ₹0.00 Cr
+		displayFolder: Revenue
+		lineageTag: 432fd59a-5b74-47ad-bcfb-6767e21f6f6b
+
+	measure 'Avg Fare (₹)' = CALCULATE(AVERAGE(ola_clean[Booking_Value]), ola_clean[Booking_Status] = "Success")
+		formatString: ₹#,##0
+		displayFolder: Revenue
+		lineageTag: 8ff9ef74-e871-4861-a075-8400dcf079be
+
+	measure 'Total Ride Distance (km)' = SUM(ola_clean[Ride_Distance])
+		formatString: #,##0
+		displayFolder: Distance
+		lineageTag: 7dc438c7-d46f-44c7-a747-2c07790af997
+
+	measure 'Avg Ride Distance (km)' = CALCULATE(AVERAGE(ola_clean[Ride_Distance]), ola_clean[Booking_Status] = "Success")
+		formatString: 0.0
+		displayFolder: Distance
+		lineageTag: 3e24dc21-9981-497f-b0d5-40b0318cecbe
+
+	measure 'Top 5 Ride Distance (km)' =
+			VAR VehicleRank = RANKX(ALLSELECTED(ola_clean[Vehicle_Type]), [Total Ride Distance (km)], , DESC)
+			RETURN IF(VehicleRank <= 5, [Total Ride Distance (km)])
+		formatString: #,##0
+		displayFolder: Distance
+		lineageTag: 5ead5246-8b7c-42e0-8a37-907b80b238b5
+
+	measure 'Avg Driver Rating' = AVERAGE(ola_clean[Driver_Ratings])
+		formatString: 0.00
+		displayFolder: Ratings
+		lineageTag: a0c75fea-e916-4217-b5a8-a086a391741f
+
+	measure 'Avg Customer Rating' = AVERAGE(ola_clean[Customer_Rating])
+		formatString: 0.00
+		displayFolder: Ratings
+		lineageTag: 3cb97563-26ce-440c-9b7b-76ea65f5713e
+
+	measure 'Driver Ratings Given' = COUNT(ola_clean[Driver_Ratings])
+		formatString: #,##0
+		displayFolder: Ratings
+		lineageTag: ed98f556-a896-4b8c-a4df-a14865699393
+
+	measure 'Customer Ratings Given' = COUNT(ola_clean[Customer_Rating])
+		formatString: #,##0
+		displayFolder: Ratings
+		lineageTag: 81458e9a-bb4e-4605-8de7-b10c7ce39a7a
+
+	measure 'Canceled by Customer' = CALCULATE(COUNTROWS(ola_clean), ola_clean[Booking_Status] = "Canceled by Customer")
+		formatString: #,##0
+		displayFolder: Cancellations
+		lineageTag: 0c43fac4-932a-401e-8b97-c9149ca6355c
+
+	measure 'Canceled by Driver' = CALCULATE(COUNTROWS(ola_clean), ola_clean[Booking_Status] = "Canceled by Driver")
+		formatString: #,##0
+		displayFolder: Cancellations
+		lineageTag: df0220d1-50eb-4abb-bcac-ba1c2362999b
+
+	measure 'Driver Not Found' = CALCULATE(COUNTROWS(ola_clean), ola_clean[Booking_Status] = "Driver Not Found")
+		formatString: #,##0
+		displayFolder: Cancellations
+		lineageTag: f2b55f5f-1f42-48ab-987f-1a15b14442fa
+
+	measure 'Total Distance (lakh km)' = DIVIDE(SUM(ola_clean[Ride_Distance]), 100000)
+		formatString: 0.00 L km
+		displayFolder: Distance
+
+	measure 'Driver-caused Cancels %' =
+			DIVIDE(
+				CALCULATE(
+					COUNTROWS(ola_clean),
+					ola_clean[Booking_Status] = "Canceled by Customer",
+					ola_clean[Canceled_Rides_by_Customer] IN {"Driver is not moving towards pickup location", "Driver asked to cancel"}
+				),
+				[Canceled by Customer]
+			)
+		formatString: 0%
+		displayFolder: Cancellations
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 606852c8-368f-4904-bcb3-bd122b3a77a7
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 5977cbd8-35b0-4775-b5bc-e1fe66bc9987
+			defaultHierarchy: LocalDateTable_f3f48a95-a8db-4bcb-a12e-9d6d36a9213c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 2cf0987c-cc51-4248-8a02-f1cb6949a154
+		summarizeBy: none
+		sourceColumn: Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Booking_ID
+		dataType: string
+		lineageTag: e85267eb-7f85-4dcd-9be9-19d4702c039b
+		summarizeBy: none
+		sourceColumn: Booking_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Booking_Status
+		dataType: string
+		lineageTag: c92cf647-a85d-4a36-9fb1-98ab386824aa
+		summarizeBy: none
+		sourceColumn: Booking_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_ID
+		dataType: string
+		lineageTag: b7edc9fa-4eef-4248-925d-8aa405b3ea14
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vehicle_Type
+		dataType: string
+		lineageTag: 91f5f41b-cc08-4efa-8764-80dca730c54f
+		summarizeBy: none
+		sourceColumn: Vehicle_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pickup_Location
+		dataType: string
+		lineageTag: 26a06599-e482-40b8-84d1-176ef19be0d0
+		summarizeBy: none
+		sourceColumn: Pickup_Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column Drop_Location
+		dataType: string
+		lineageTag: 321ae685-7c2f-400c-9970-8669d111e371
+		summarizeBy: none
+		sourceColumn: Drop_Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column V_TAT
+		dataType: int64
+		formatString: 0
+		lineageTag: e47cd155-5983-4d55-ab69-afdbbd84cde9
+		summarizeBy: none
+		sourceColumn: V_TAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column C_TAT
+		dataType: int64
+		formatString: 0
+		lineageTag: edcaebfe-56f3-4879-bfa3-2f5bb2c65617
+		summarizeBy: none
+		sourceColumn: C_TAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canceled_Rides_by_Customer
+		dataType: string
+		lineageTag: eeafe82f-2d81-44a4-85bb-2432471befd6
+		summarizeBy: none
+		sourceColumn: Canceled_Rides_by_Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canceled_Rides_by_Driver
+		dataType: string
+		lineageTag: 104ee353-03c8-4364-9c24-97c5e6bcd20f
+		summarizeBy: none
+		sourceColumn: Canceled_Rides_by_Driver
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incomplete_Rides
+		dataType: string
+		lineageTag: f0972195-505d-415b-ba51-34fb6da74a52
+		summarizeBy: none
+		sourceColumn: Incomplete_Rides
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incomplete_Rides_Reason
+		dataType: string
+		lineageTag: dc9511cd-c59e-4f1a-9fb2-54afe44a2dfa
+		summarizeBy: none
+		sourceColumn: Incomplete_Rides_Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column Booking_Value
+		dataType: int64
+		formatString: 0
+		lineageTag: 27691305-0374-432f-abaf-383124d9ee50
+		summarizeBy: sum
+		sourceColumn: Booking_Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column Payment_Method
+		dataType: string
+		lineageTag: eae65945-ce0e-4542-ba27-9eccb1c72af7
+		summarizeBy: none
+		sourceColumn: Payment_Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ride_Distance
+		dataType: int64
+		formatString: 0
+		lineageTag: e8b0b361-00f5-410b-99cb-b6c71b78b5e0
+		summarizeBy: sum
+		sourceColumn: Ride_Distance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Driver_Ratings
+		dataType: double
+		lineageTag: dcd3cb48-7a72-4a09-8e8f-f97f032d2410
+		summarizeBy: none
+		sourceColumn: Driver_Ratings
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Customer_Rating
+		dataType: double
+		lineageTag: 34442bf2-ff4f-46f6-b059-21f242de684f
+		summarizeBy: none
+		sourceColumn: Customer_Rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 49417ce5-341c-420d-a572-5ee55b176de6
+		summarizeBy: none
+		sourceColumn: Hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day_Name
+		dataType: string
+		lineageTag: fead0466-ebf9-456c-bb6d-f7330f39de93
+		summarizeBy: none
+		sourceColumn: Day_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: 570bf93d-6f23-439f-afd0-23d43520fd22
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ola_clean = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\mansi\OneDrive\Documents\GitHub\OLA-ride-insights\data\processed\ola_clean.csv"),[Delimiter=",", Columns=22, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type date}, {"Time", type time}, {"Booking_ID", type text}, {"Booking_Status", type text}, {"Customer_ID", type text}, {"Vehicle_Type", type text}, {"Pickup_Location", type text}, {"Drop_Location", type text}, {"V_TAT", Int64.Type}, {"C_TAT", Int64.Type}, {"Canceled_Rides_by_Customer", type text}, {"Canceled_Rides_by_Driver", type text}, {"Incomplete_Rides", type text}, {"Incomplete_Rides_Reason", type text}, {"Booking_Value", Int64.Type}, {"Payment_Method", type text}, {"Ride_Distance", Int64.Type}, {"Driver_Ratings", type number}, {"Customer_Rating", type number}, {"Hour", Int64.Type}, {"Day_Name", type text}, {"Revenue", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

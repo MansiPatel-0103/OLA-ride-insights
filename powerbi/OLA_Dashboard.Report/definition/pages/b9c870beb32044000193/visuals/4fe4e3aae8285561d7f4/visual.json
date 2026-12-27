@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "4fe4e3aae8285561d7f4",
+  "position": {
+    "x": 1026,
+    "y": 100,
+    "z": 6,
+    "height": 110,
+    "width": 244,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ola_clean"
+                    }
+                  },
+                  "Property": "Lost Revenue (₹ Cr)"
+                }
+              },
+              "queryRef": "ola_clean.Lost Revenue (₹ Cr)",
+              "nativeQueryRef": "Lost Revenue (₹ Cr)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

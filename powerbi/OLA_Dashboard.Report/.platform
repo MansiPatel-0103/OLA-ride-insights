@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OLA_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4483629e-9d94-405a-b2ff-1833a41a18a0"
+  }
+}

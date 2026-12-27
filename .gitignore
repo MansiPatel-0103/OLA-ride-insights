@@ -4,3 +4,8 @@ venv/
 .env
 practice/
 ~$*
+
+# Power BI project: files that only belong on this laptop
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
+desktop.ini

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "a100e98c542e13766986",
+  "position": {
+    "x": 10,
+    "y": 100,
+    "z": 2,
+    "height": 110,
+    "width": 413,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ola_clean"
+                    }
+                  },
+                  "Property": "Avg Driver Rating"
+                }
+              },
+              "queryRef": "ola_clean.Avg Driver Rating",
+              "nativeQueryRef": "Avg Driver Rating"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

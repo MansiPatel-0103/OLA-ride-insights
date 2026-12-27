@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "f31d89cf54ee64905757",
+  "position": {
+    "x": 518,
+    "y": 100,
+    "z": 4,
+    "height": 110,
+    "width": 244,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ola_clean"
+                    }
+                  },
+                  "Property": "Canceled by Customer"
+                }
+              },
+              "queryRef": "ola_clean.Canceled by Customer",
+              "nativeQueryRef": "Canceled by Customer"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

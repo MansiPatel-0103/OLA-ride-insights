@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "51fe4745f637bbb23790",
+  "position": {
+    "x": 327,
+    "y": 100,
+    "z": 3,
+    "height": 110,
+    "width": 307,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ola_clean"
+                    }
+                  },
+                  "Property": "Avg Fare (₹)"
+                }
+              },
+              "queryRef": "ola_clean.Avg Fare (₹)",
+              "nativeQueryRef": "Avg Fare (₹)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

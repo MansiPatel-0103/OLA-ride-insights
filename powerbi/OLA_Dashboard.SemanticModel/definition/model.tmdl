@@ -1,0 +1,21 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["ola_clean"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table ola_clean
+ref table DateTableTemplate_3b9b8e2b-ae8f-4d8a-b57f-e0ae03462d13
+ref table LocalDateTable_f3f48a95-a8db-4bcb-a12e-9d6d36a9213c
+
+ref cultureInfo en-GB
+

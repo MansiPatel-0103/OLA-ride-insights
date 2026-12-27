@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "3ca6c4cb504e07a14232",
+  "position": {
+    "x": 644,
+    "y": 100,
+    "z": 4,
+    "height": 110,
+    "width": 307,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ola_clean"
+                    }
+                  },
+                  "Property": "Avg Ride Distance (km)"
+                }
+              },
+              "queryRef": "ola_clean.Avg Ride Distance (km)",
+              "nativeQueryRef": "Avg Ride Distance (km)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

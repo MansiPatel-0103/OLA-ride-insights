@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "d977ad4a76dda150cfb2",
+  "position": {
+    "x": 327,
+    "y": 100,
+    "z": 3,
+    "height": 110,
+    "width": 307,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ola_clean"
+                    }
+                  },
+                  "Property": "Total Distance (lakh km)"
+                }
+              },
+              "queryRef": "ola_clean.Total Distance (lakh km)",
+              "nativeQueryRef": "Total Distance (lakh km)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

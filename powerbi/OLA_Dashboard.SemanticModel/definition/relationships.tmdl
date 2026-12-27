@@ -1,0 +1,5 @@
+relationship 5977cbd8-35b0-4775-b5bc-e1fe66bc9987
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ola_clean.Date
+	toColumn: LocalDateTable_f3f48a95-a8db-4bcb-a12e-9d6d36a9213c.Date
+
